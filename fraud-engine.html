@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Study — Multi-Agent Fraud Investigation Engine · Rohith Vengala</title>
+  <meta name="description" content="How Rohith Vengala designed a production multi-agent fraud investigation engine on AWS Bedrock: architecture, trade-offs and results.">
+  <meta name="theme-color" content="#080810">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #080810; --bg2: #0c0c18; --card: rgba(255,255,255,0.03); --border: rgba(255,255,255,0.08); --glow: rgba(0,212,255,0.3);
+      --blue: #3b82f6; --electric: #00d4ff; --neon: #00ff88; --purple: #a78bfa; --yellow: #f59e0b; --red: #f87171;
+      --text: #e2e8f0; --muted: #94a3b8; --dim: #5b6b80; --mono: 'Fira Code', monospace; --sans: 'Inter', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.7; overflow-x: hidden; }
+    a { color: var(--electric); }
+    :focus-visible { outline: 2px solid var(--electric); outline-offset: 3px; border-radius: 4px; }
+    #progress { position: fixed; top: 0; left: 0; height: 2px; width: 100%; z-index: 200; background: linear-gradient(to right, var(--blue), var(--electric), var(--neon)); transform-origin: left; transform: scaleX(0); }
+
+    .top { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 32px; background: rgba(8,8,16,.92); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+    .top a { font-family: var(--mono); font-size: 13px; text-decoration: none; }
+    .back { color: var(--muted); } .back:hover { color: var(--electric); }
+    .book { color: #03140b !important; background: var(--neon); padding: 8px 16px; border-radius: 6px; font-weight: 600; }
+
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 32px; }
+    header.hero { padding: 80px 0 56px; }
+    .kicker { font-family: var(--mono); font-size: 12px; color: var(--neon); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 12px; }
+    h1 { font-size: clamp(32px, 5.5vw, 54px); font-weight: 800; letter-spacing: -1.5px; line-height: 1.08; margin-bottom: 18px; }
+    h1 span { background: linear-gradient(120deg, var(--electric), var(--neon)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .lede { font-size: 18px; color: var(--muted); max-width: 720px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .pill { font-family: var(--mono); font-size: 11.5px; padding: 4px 11px; border-radius: 20px; border: 1px solid var(--border); color: var(--muted); background: var(--card); }
+    .note { margin-top: 26px; font-size: 12.5px; color: var(--dim); border-left: 2px solid var(--yellow); padding-left: 12px; max-width: 720px; }
+
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 40px; }
+    .metric { border: 1px solid var(--border); border-radius: 12px; padding: 18px; background: var(--card); }
+    .metric b { display: block; font-family: var(--mono); font-size: 28px; font-weight: 600; color: var(--electric); line-height: 1.2; }
+    .metric span { font-size: 12.5px; color: var(--muted); }
+
+    section { padding: 72px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: clamp(24px, 3.6vw, 34px); letter-spacing: -.8px; line-height: 1.15; margin-bottom: 10px; }
+    h2 + p.sub { color: var(--muted); max-width: 700px; margin-bottom: 32px; }
+    .eyebrow { font-family: var(--mono); font-size: 12px; color: var(--neon); margin-bottom: 8px; }
+
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .card { border: 1px solid var(--border); border-radius: 12px; padding: 22px; background: var(--card); }
+    .card h3 { font-size: 15px; margin-bottom: 8px; }
+    .card p, .card li { font-size: 14px; color: var(--muted); }
+    .card ul { list-style: none; } .card li { padding-left: 16px; position: relative; margin-bottom: 6px; }
+    .card li::before { content: '▸'; position: absolute; left: 0; color: var(--electric); font-size: 11px; top: 4px; }
+
+    /* architecture */
+    .arch { display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px; align-items: start; }
+    .diagram { border: 1px solid var(--border); border-radius: 14px; background: #0a0a14; padding: 18px; }
+    .lanes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .lane-h { font-family: var(--mono); font-size: 10.5px; color: var(--dim); text-transform: uppercase; letter-spacing: 1px; text-align: center; padding-bottom: 6px; border-bottom: 1px dashed var(--border); margin-bottom: 4px; }
+    .lane { display: flex; flex-direction: column; gap: 10px; }
+    .node { position: relative; border: 1px solid var(--border); border-radius: 10px; padding: 10px 10px; background: rgba(255,255,255,.025); cursor: pointer; text-align: left; color: var(--text); font-family: var(--sans); transition: all .25s; width: 100%; }
+    .node .i { font-size: 18px; }
+    .node .n { display: block; font-size: 12.5px; font-weight: 600; line-height: 1.3; margin-top: 2px; }
+    .node .t { display: block; font-family: var(--mono); font-size: 10px; color: var(--dim); margin-top: 2px; }
+    .node:hover { border-color: var(--glow); }
+    .node.sel { border-color: var(--electric); background: rgba(0,212,255,.08); box-shadow: 0 0 22px rgba(0,212,255,.18); }
+    .node.lit { border-color: var(--neon); background: rgba(0,255,136,.08); box-shadow: 0 0 22px rgba(0,255,136,.2); }
+    .node .step { position: absolute; top: -8px; right: -8px; width: 22px; height: 22px; border-radius: 50%; background: var(--neon); color: #03140b; font-family: var(--mono); font-size: 11px; font-weight: 700; display: none; align-items: center; justify-content: center; }
+    .node.lit .step { display: flex; }
+    .cross { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border); }
+    .cross-h { grid-column: 1 / -1; font-family: var(--mono); font-size: 10.5px; color: var(--dim); text-transform: uppercase; letter-spacing: 1px; text-align: center; }
+    .panel { border: 1px solid var(--glow); border-radius: 14px; background: #0d0d19; padding: 22px; position: sticky; top: 80px; min-height: 320px; }
+    .panel .pk { font-family: var(--mono); font-size: 11px; color: var(--neon); text-transform: uppercase; letter-spacing: 1px; }
+    .panel h3 { font-size: 19px; margin: 4px 0 10px; }
+    .panel p { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+    .panel .why { border-left: 2px solid var(--electric); padding-left: 12px; }
+    .panel .tr { border-left: 2px solid var(--yellow); padding-left: 12px; }
+    .panel b.lbl { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--dim); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; }
+    .panel .stack { display: flex; flex-wrap: wrap; gap: 6px; }
+    .stk { font-family: var(--mono); font-size: 10.5px; padding: 2px 8px; border-radius: 4px; background: rgba(0,255,136,.06); border: 1px solid rgba(0,255,136,.2); color: #00cc6a; }
+    .life { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 16px; }
+    .btn { font-family: var(--mono); font-size: 12.5px; padding: 10px 18px; border-radius: 6px; cursor: pointer; border: 1px solid var(--electric); background: transparent; color: var(--electric); text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
+    .btn:hover { background: rgba(0,212,255,.08); }
+    .btn.p { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .btn.g { background: var(--neon); border-color: var(--neon); color: #03140b; font-weight: 600; }
+    .life-txt { font-family: var(--mono); font-size: 12px; color: var(--muted); flex: 1; min-width: 220px; }
+
+    /* decisions */
+    details { border: 1px solid var(--border); border-radius: 12px; background: var(--card); margin-bottom: 12px; transition: border-color .2s; }
+    details[open] { border-color: var(--glow); }
+    summary { list-style: none; cursor: pointer; padding: 18px 22px; display: flex; gap: 14px; align-items: center; font-weight: 600; font-size: 15.5px; }
+    summary::-webkit-details-marker { display: none; }
+    summary .num { font-family: var(--mono); font-size: 12px; color: var(--neon); }
+    summary::after { content: '+'; margin-left: auto; font-family: var(--mono); color: var(--electric); font-size: 18px; transition: transform .2s; }
+    details[open] summary::after { transform: rotate(45deg); }
+    .dbody { padding: 0 22px 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .dbody div { font-size: 13.5px; color: var(--muted); }
+    .dbody b { display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+    .dbody .o b { color: var(--dim); } .dbody .c b { color: var(--neon); } .dbody .w b { color: var(--yellow); }
+
+    .lessons { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .lesson { border: 1px solid var(--border); border-radius: 12px; padding: 20px; background: var(--card); }
+    .lesson b { display: block; font-size: 15px; margin-bottom: 4px; }
+    .lesson p { font-size: 13.5px; color: var(--muted); }
+
+    .cta { text-align: center; padding: 80px 0 90px; }
+    .cta h2 { margin-bottom: 10px; }
+    .cta p { color: var(--muted); margin-bottom: 26px; }
+    .cta .row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    footer { border-top: 1px solid var(--border); padding: 22px 32px; font-family: var(--mono); font-size: 12px; color: var(--dim); text-align: center; }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.vis { opacity: 1; transform: none; }
+
+    @media (max-width: 900px) {
+      .arch { grid-template-columns: 1fr; } .panel { position: static; min-height: 0; }
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .lanes, .cross { grid-template-columns: repeat(2, 1fr); }
+      .dbody { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 16px; } .top { padding: 12px 16px; }
+      .two, .lessons { grid-template-columns: 1fr; }
+      header.hero { padding: 48px 0 40px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; scroll-behavior: auto !important; } .reveal { opacity: 1; transform: none; } }
+  </style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="top">
+  <a class="back" href="index.html#projects">← portfolio</a>
+  <a class="book" href="https://calendar.app.google/yaMwRy5FpTJXXEhZA" target="_blank" rel="noopener">📅 Book a call</a>
+</div>
+
+<header class="hero wrap">
+  <div class="kicker">case study · capital one · 2025 – present</div>
+  <h1>Multi-Agent <span>Fraud Investigation</span> Engine</h1>
+  <p class="lede">Fraud dispute investigations are slow, manual and tightly regulated. I designed and built a system of four Claude-powered agents on AWS Bedrock that investigates a dispute end to end. It applies hard regulatory rules deterministically, cites its sources, and hands off to a human whenever it isn't sure.</p>
+  <div class="meta">
+    <span class="pill">My role: design + build, end to end</span>
+    <span class="pill">Python · LangGraph · FastAPI</span>
+    <span class="pill">AWS Bedrock · Claude · Nova</span>
+    <span class="pill">Knowledge Bases · Guardrails · AgentCore</span>
+  </div>
+  <p class="note">This is a generalized write-up of patterns and publicly shareable results. It contains no proprietary code, data, internal system names or customer information.</p>
+  <div class="metrics reveal">
+    <div class="metric"><b>92%</b><span>end-to-end verdict accuracy on 2,500 labeled disputes</span></div>
+    <div class="metric"><b>99.4%</b><span>validator catch rate</span></div>
+    <div class="metric"><b>42s → 14s</b><span>p95 end-to-end latency</span></div>
+    <div class="metric"><b>−38%</b><span>Bedrock token cost</span></div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">// 01 the problem</div>
+    <h2>Why this was hard</h2>
+    <p class="sub">An LLM demo can answer questions about a dispute. A production system has to be right, explainable, auditable and affordable — every time.</p>
+    <div class="two reveal">
+      <div class="card"><h3>📋 The job</h3><p>For each dispute: understand the customer's claim, pull the transaction and account history, weigh the evidence against fraud-operations policy, reach a verdict, and write an explanation an analyst can trust and act on.</p></div>
+      <div class="card"><h3>⚖️ The constraints</h3><ul>
+        <li>Regulation E — hard provisional-credit deadlines and dollar thresholds</li>
+        <li>PII and account identifiers must never reach the model in clear text</li>
+        <li>Every decision must be explainable and replayable for audit</li>
+        <li>Writes to case-management systems need human approval</li>
+        <li>Analysts are waiting, so latency and cost both matter</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">// 02 architecture</div>
+    <h2>Explore the system</h2>
+    <p class="sub">Click any component to see what it does, why I chose it, and the trade-off involved. Or press <b>play</b> to follow a single dispute through the system.</p>
+    <div class="arch">
+      <div class="diagram reveal">
+        <div class="lanes" id="lanes"></div>
+        <div class="cross" id="cross"><div class="cross-h">cross-cutting</div></div>
+        <div class="life">
+          <button class="btn p" id="play" type="button">▶ play a dispute</button>
+          <div class="life-txt" id="life-txt">// step through the request lifecycle</div>
+        </div>
+      </div>
+      <aside class="panel" id="panel" aria-live="polite"></aside>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">// 03 key decisions</div>
+    <h2>Trade-offs I made</h2>
+    <p class="sub">The interesting part of a system like this isn't which model it calls. It's the decisions around the model.</p>
+    <div id="decisions" class="reveal"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">// 04 principles</div>
+    <h2>What I'd carry to the next system</h2>
+    <div class="lessons reveal">
+      <div class="lesson"><b>Deterministic where you can, probabilistic where you must.</b><p>Regulatory rules, permissions and escalation are code. The LLM handles judgment, language and evidence synthesis.</p></div>
+      <div class="lesson"><b>Evals come before prompt tweaks.</b><p>A labeled regression harness turned "this looks better" into a number and made it safe to change models and prompts quickly.</p></div>
+      <div class="lesson"><b>Latency is mostly a data problem.</b><p>Prefetching and model routing beat every prompt micro-optimization. Use big models only where they earn their cost.</p></div>
+      <div class="lesson"><b>Agents need least privilege, like people do.</b><p>Scope tools per agent, gate writes behind approval and log everything. It's what makes the automation trustworthy enough to ship.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Want to go deeper on any of this?</h2>
+    <p>I'm happy to walk through the architecture, the eval harness or the latency work in a 20-minute call.</p>
+    <div class="row">
+      <a class="btn g" href="https://calendar.app.google/yaMwRy5FpTJXXEhZA" target="_blank" rel="noopener">📅 Book a 20-min call</a>
+      <a class="btn" href="mailto:vengalarohith0@gmail.com?subject=Your%20fraud-engine%20case%20study">✉️ Email me</a>
+      <a class="btn" href="index.html#pipeline">▶ Try the live demo</a>
+    </div>
+  </div>
+</section>
+
+<footer>Rohith Vengala · <a href="index.html">portfolio</a> · <a href="Rohith_Vengala_Resume.pdf" download>resume (PDF)</a></footer>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const N = {
+    console: ['🖥️', 'Analyst console', 'React · Next.js · SSE', 'Interface',
+      'Where fraud analysts open a case, watch the investigation stream in, and approve or reject actions.',
+      'Streaming the explanation with ConverseStream over Server-Sent Events means analysts see progress immediately instead of staring at a spinner. WebSockets push live case updates.',
+      'Streaming makes the UI more complex — partial output has to render safely and handle mid-stream errors.', ['React', 'Next.js', 'TypeScript', 'SSE', 'WebSockets']],
+    api: ['🔌', 'Serverless API', 'API Gateway · Lambda · FastAPI', 'Interface',
+      'The entry point: it authenticates the request, creates the investigation and kicks off orchestration.',
+      'Serverless APIs on API Gateway and Lambda scale with dispute volume. Step Functions and Bedrock Flows handle longer multi-step chains.',
+      'Lambda time limits push long-running work into the orchestrator rather than the request path.', ['API Gateway', 'Lambda', 'FastAPI', 'Step Functions']],
+    pii: ['🧹', 'PII tokenizer', 'deterministic middleware', 'Orchestration',
+      'Replaces account identifiers and other PII with tokens before any text reaches a model, and restores them afterwards.',
+      'Guardrails catch a lot, but "never send an account number to the model" must hold 100% of the time, so it is enforced in code before the call.',
+      'Tokenizing can hide context the model needs, so what gets tokenized has to be chosen carefully.', ['Python', 'Bedrock Guardrails']],
+    orch: ['🕸️', 'LangGraph orchestrator', 'typed shared state', 'Orchestration',
+      'A state machine moves the case through four agents — understanding → reasoning → validation → explanation — over a typed shared state.',
+      'An explicit graph makes the control flow testable and auditable, unlike a free-form agent loop. A bounded revision loop sends failed validations back to reasoning.',
+      'It is less "autonomous" than an open-ended agent, which is deliberate: predictability beats cleverness in a regulated flow.', ['LangGraph', 'Pydantic', 'Python']],
+    understand: ['🧭', 'Understanding agent', 'Claude Haiku', 'Agents',
+      'Parses the customer narrative into a structured claim and prefetches the transaction history the other agents will need.',
+      'This step is mostly extraction, so a small, fast model is enough. Prefetching here removes tool-call round trips later.',
+      'Prefetching pulls some data that may go unused — a small cost for a large latency win.', ['Claude Haiku', 'Converse API', 'tool use']],
+    reason: ['🧠', 'Reasoning agent', 'Claude · read-only tools', 'Agents',
+      'Forms a hypothesis from the evidence, calling read-only lookup tools and retrieving relevant policy.',
+      'This is where judgment lives, so it gets the strongest model and only read-only tools — it can investigate freely but cannot change anything.',
+      'It is the most expensive step, which is why everything around it was moved to cheaper models.', ['Claude', 'Converse API', 'tool use']],
+    validate: ['🛡️', 'Validation agent', 'rules + policy KB', 'Agents',
+      'Checks the verdict two ways: deterministic Reg E rules for hard constraints, and an LLM validator grounded in the policy manual for judgment calls.',
+      'Splitting hard rules from judgment means the rules can never be "talked around", and the 99.4% catch rate keeps bad verdicts away from analysts.',
+      'A strict validator causes more revisions, so the loop is bounded at three before escalating to a human.', ['Python rules', 'Bedrock Knowledge Bases', 'Claude']],
+    explain: ['📝', 'Explanation agent', 'Amazon Nova Lite', 'Agents',
+      'Writes the analyst-facing summary with citations to the evidence and policy sections used.',
+      'Summarizing already-validated facts is low-risk, so a cheap, fast model works well here and streams straight to the console.',
+      'A smaller model needs tighter prompts and output schemas to stay consistent.', ['Amazon Nova Lite', 'ConverseStream']],
+    gateway: ['🔀', 'Model gateway', 'routing · caching · fallbacks', 'Data & tools',
+      'One internal interface over Claude, Nova, Llama and Mistral, with cross-region inference, Intelligent Prompt Routing, retries, fallbacks and token budgets.',
+      'Routing each step to the cheapest model that can do it, plus prompt caching, was a big part of the 38% cost cut. Fallbacks keep the pipeline up during throttling.',
+      'Another layer to build and operate.', ['Bedrock', 'boto3', 'AWS SDK for JS v3', 'provisioned throughput']],
+    kb: ['📚', 'Knowledge Base (RAG)', 'hybrid search + rerank', 'Data & tools',
+      'Fraud-operations manuals and policies from S3, chunked semantically and hierarchically, embedded with Titan V2 and indexed in OpenSearch Serverless.',
+      'Hybrid retrieval (BM25 + dense), Cohere Rerank and metadata filters fix exact-term misses such as reason codes, and source citations make answers checkable.',
+      'Hierarchical chunking and re-ranking add indexing and query cost in exchange for much better recall on exact terms.', ['Bedrock KB', 'Titan Embeddings V2', 'OpenSearch Serverless', 'Cohere Rerank']],
+    tools: ['🧰', 'Agent tools', 'Lambda action groups', 'Data & tools',
+      'Transaction lookups, case creation and CRM updates exposed as tools with OpenAPI schemas.',
+      'Tools are scoped per agent: lookups are read-only for reasoning, and CRM writes use return of control, so a human approves before anything changes.',
+      'Approval steps add human time — reserved for writes only, so reads stay fully automated.', ['Lambda', 'OpenAPI', 'AgentCore', 'return of control']],
+    rules: ['⚖️', 'Reg E rules engine', 'deterministic code', 'Data & tools',
+      'Encodes hard regulatory constraints — provisional-credit timing, dollar thresholds — as plain, tested code.',
+      'Rules must be exactly right and easy to audit; a prompt can never guarantee that.',
+      'Rules need updating when policy changes — kept small, versioned and covered by tests.', ['Python', 'Pytest']],
+    guard: ['🚧', 'Guardrails', 'on every model call', 'cross',
+      'PII detection and redaction, denied topics, content and word filters, and contextual grounding checks on every call.',
+      'A second safety layer behind the deterministic tokenizer — defense in depth.', 'Grounding checks add latency to every call — a cost worth paying in a regulated flow.', ['Bedrock Guardrails']],
+    sec: ['🔐', 'Security', 'IAM · PrivateLink · KMS', 'cross',
+      'Least-privilege IAM scoped to specific model ARNs, VPC interface endpoints so model traffic never leaves the VPC, and KMS customer-managed keys.',
+      'Financial data demands that the model path be as locked down as any other system of record.', 'More infrastructure to provision — all of it in Terraform and CDK.', ['IAM', 'PrivateLink', 'KMS', 'Terraform', 'CDK']],
+    obs: ['📈', 'Observability + audit', 'OTel · CloudWatch · Langfuse', 'cross',
+      'Every prompt, tool call and state transition is logged for audit replay. Invocation, token, latency and throttling metrics are tracked, along with agent traces.',
+      'You cannot debug — or defend — an agent decision you cannot replay.', 'Full tracing produces a lot of data to store and govern.', ['OpenTelemetry', 'CloudWatch', 'CloudTrail', 'LangSmith', 'Langfuse']],
+    evals: ['🧪', 'Evaluation harness', '2,500 labeled disputes', 'cross',
+      'A regression set across five fraud types, plus Bedrock model evaluation (LLM-as-a-judge and RAG evaluation) on every prompt or model change.',
+      'This made it safe to move fast: 92% verdict accuracy is a gate, not a guess. It also justified fine-tuning a Claude Haiku model for dispute classification.',
+      'Labeled data is expensive to build and maintain, but nothing else gives you a trustworthy release gate.', ['Bedrock model evaluation', 'DeepEval', 'RAGAS']],
+  };
+  const LANES = [['Interface', ['console', 'api']], ['Orchestration', ['pii', 'orch']], ['Agents', ['understand', 'reason', 'validate', 'explain']], ['Data & tools', ['gateway', 'kb', 'tools', 'rules']]];
+  const nodeHTML = id => { const n = N[id]; return `<button class="node" data-id="${id}" type="button"><span class="step"></span><span class="i">${n[0]}</span><span class="n">${n[1]}</span><span class="t">${n[2]}</span></button>`; };
+  $('#lanes').innerHTML = LANES.map(([h, ids]) => `<div class="lane"><div class="lane-h">${h}</div>${ids.map(nodeHTML).join('')}</div>`).join('');
+  $('#cross').insertAdjacentHTML('beforeend', ['guard', 'sec', 'obs', 'evals'].map(nodeHTML).join(''));
+
+  function show(id) {
+    const n = N[id];
+    document.querySelectorAll('.node').forEach(x => x.classList.toggle('sel', x.dataset.id === id));
+    $('#panel').innerHTML = `<div class="pk">${n[3] === 'cross' ? 'cross-cutting' : n[3]}</div><h3>${n[0]} ${n[1]}</h3>
+      <p>${n[4]}</p><p class="why"><b class="lbl">why</b>${n[5]}</p><p class="tr"><b class="lbl">trade-off</b>${n[6]}</p>
+      <div class="stack">${n[7].map(s => `<span class="stk">${s}</span>`).join('')}</div>`;
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('.node'); if (b) { stop(); show(b.dataset.id); } });
+  show('orch');
+
+  const LIFE = [
+    ['console', 'An analyst opens a dispute: "I didn\'t make this $1,240 purchase."'],
+    ['api', 'The API authenticates the request and starts an investigation.'],
+    ['pii', 'Account identifiers are tokenized before any model sees the text.'],
+    ['orch', 'The orchestrator creates typed state and starts the graph.'],
+    ['understand', 'Understanding (Haiku) structures the claim and prefetches the transaction history.'],
+    ['gateway', 'The gateway routes each call to the right model, with caching and fallbacks.'],
+    ['reason', 'Reasoning forms a hypothesis using read-only tools…'],
+    ['kb', '…and retrieves the relevant policy sections with hybrid search and re-ranking.'],
+    ['rules', 'Validation runs the deterministic Reg E checks first…'],
+    ['validate', '…then the policy validator. On a fail, the case goes back to reasoning, up to 3 times, then to a human.'],
+    ['explain', 'Explanation (Nova Lite) streams a cited summary to the console.'],
+    ['tools', 'Any CRM write waits for the analyst\'s approval (return of control).'],
+    ['obs', 'Every prompt, tool call and state transition is logged for audit replay.'],
+  ];
+  let timer = null, step = 0;
+  function stop() { clearTimeout(timer); timer = null; $('#play').textContent = step ? '↻ replay' : '▶ play a dispute'; }
+  function tick() {
+    if (step >= LIFE.length) { $('#life-txt').textContent = '// verdict delivered · audit trail complete ✓'; step = 0; stop(); $('#play').textContent = '↻ replay'; return; }
+    const [id, txt] = LIFE[step];
+    const el = document.querySelector(`.node[data-id="${id}"]`);
+    el.classList.add('lit'); el.querySelector('.step').textContent = step + 1;
+    $('#life-txt').textContent = `${step + 1}/${LIFE.length} · ${txt}`;
+    show(id); step++;
+    timer = setTimeout(tick, reduce ? 600 : 2300);
+  }
+  $('#play').addEventListener('click', () => {
+    if (timer) { stop(); return; }
+    document.querySelectorAll('.node').forEach(n => n.classList.remove('lit'));
+    step = 0; $('#play').textContent = '■ stop'; tick();
+  });
+
+  const D = [
+    ['Explicit state machine vs. an autonomous agent loop', 'A single autonomous agent with all tools, looping until done.', 'A LangGraph state machine with four specialised agents, typed state and a bounded revision loop.', 'Less flexible on unusual cases — those escalate to a human by design.'],
+    ['Where to enforce regulatory rules', 'Describe the Reg E rules in the prompt.', 'Deterministic code for hard constraints, plus a KB-grounded validator for policy judgment.', 'Two systems to maintain, and rule changes need a code release.'],
+    ['Model choice per step', 'Use the strongest model everywhere for consistency.', 'Route by step: Haiku / Nova Lite for extraction and summaries, a stronger Claude model for reasoning, prompt caching and streaming throughout.', 'More prompt and schema work to keep smaller models consistent — repaid by 42s → 14s p95 and −38% cost.'],
+    ['Retrieval strategy', 'Dense vector search only.', 'Hybrid BM25 + dense, Cohere Rerank, metadata filters, semantic and hierarchical chunking.', 'Higher indexing and query cost in exchange for exact-term recall and citable sources.'],
+    ['How agents get permissions', 'Shared toolset for all agents.', 'Per-agent tool scopes over typed state; read-only for reasoning; CRM writes via human approval; everything logged.', 'Some human time on writes, in exchange for an automation the business can trust.'],
+    ['How changes ship', 'Manual spot checks.', '2,500-case regression harness + Bedrock model evaluation as a release gate on every prompt or model change.', 'Up-front labeling effort — but it is what made fast iteration safe.'],
+  ];
+  $('#decisions').innerHTML = D.map((d, i) => `<details${i === 0 ? ' open' : ''}><summary><span class="num">0${i + 1}</span>${d[0]}</summary>
+    <div class="dbody"><div class="o"><b>the obvious option</b>${d[1]}</div><div class="c"><b>what I chose</b>${d[2]}</div><div class="w"><b>the cost</b>${d[3]}</div></div></details>`).join('');
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  const prog = $('#progress');
+  addEventListener('scroll', () => { const h = document.documentElement.scrollHeight - innerHeight; prog.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`; }, { passive: true });
+})();
+</script>
+</body>
+</html>
