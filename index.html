@@ -123,7 +123,7 @@
     .hero-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 56px; max-width: 760px; background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; opacity: 0; animation: fadeup .6s ease 1.2s forwards; }
     .hstat { background: rgba(8,8,16,.82); padding: 16px 18px; }
     .hstat b { display: block; font-family: var(--mono); font-size: 24px; font-weight: 600; color: var(--text); line-height: 1.2; }
-    .hstat span { font-size: 11.5px; color: var(--text-dim); }
+    .hstat > span { font-size: 11.5px; color: var(--text-dim); }
 
     .btn { font-family: var(--mono); font-size: 13px; padding: 13px 26px; border-radius: 6px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: background .3s, box-shadow .3s, border-color .3s, color .3s; position: relative; overflow: hidden; }
     .btn-primary { background: var(--blue); color: #fff; border: none; }
@@ -384,7 +384,135 @@
     .foot-right a { font-family: var(--mono); font-size: 12px; color: var(--text-dim); text-decoration: none; transition: color 0.2s; }
     .foot-right a:hover { color: var(--electric); }
 
+    /* ── LAYOUT ORDER (view switch) ── */
+    main { display: flex; flex-direction: column; }
+    main > section + section { border-top: 1px solid var(--border); }
+    .view-sw { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 22px; font-family: var(--mono); font-size: 12px; color: var(--text-dim); opacity: 0; animation: fadeup .6s ease 1.15s forwards; }
+    .btn-book { background: var(--neon); color: #03140b; border: none; font-weight: 600; }
+    .btn-book:hover { box-shadow: 0 8px 24px rgba(0,255,136,.35); }
+
+    /* ── RECRUITER CARD ── */
+    #recruiter { background: var(--bg-secondary); padding: 80px 0; }
+    .rc { display: grid; grid-template-columns: 1.45fr 1fr; border: 1px solid var(--border-glow); border-radius: 16px; overflow: hidden; background: linear-gradient(135deg, rgba(59,130,246,.08), rgba(0,255,136,.03)); box-shadow: 0 20px 60px rgba(0,0,0,.4); }
+    .rc-main { padding: 30px 32px; }
+    .rc-side { padding: 30px 28px; border-left: 1px solid var(--border); background: rgba(8,8,16,.5); display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+    .rc-kicker { font-family: var(--mono); font-size: 11px; color: var(--neon); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
+    .rc h3 { font-size: 24px; letter-spacing: -.5px; margin-bottom: 18px; line-height: 1.3; }
+    .rc dl { display: grid; grid-template-columns: 120px 1fr; gap: 10px 16px; font-size: 14px; }
+    .rc dt { font-family: var(--mono); font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: .8px; padding-top: 3px; }
+    .rc dd { color: var(--text); }
+    .pill { display: inline-block; font-family: var(--mono); font-size: 11px; padding: 2px 9px; margin: 0 6px 6px 0; border-radius: 20px; border: 1px solid rgba(0,212,255,.3); color: var(--electric); background: rgba(0,212,255,.06); }
+    .rc-side .btn { justify-content: center; width: 100%; }
+    .rc-note { font-size: 11px; color: var(--text-dim); text-align: center; font-family: var(--mono); }
+
+    /* ── JD MATCHER ── */
+    #match { background: var(--bg-primary); }
+    .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+    .jd-box { background: #0a0a14; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .jd-box:focus-within { border-color: var(--electric); }
+    .jd-box textarea { width: 100%; min-height: 320px; background: transparent; border: 0; outline: 0; resize: vertical; padding: 18px; color: var(--text); font-family: var(--mono); font-size: 12.5px; line-height: 1.7; }
+    .jd-box textarea::placeholder { color: var(--text-dim); }
+    .jd-actions { display: flex; gap: 8px; flex-wrap: wrap; padding: 12px 14px; border-top: 1px solid var(--border); background: #0c0c17; }
+    .jd-actions .btn, .result-actions .btn { padding: 9px 15px; font-size: 12px; }
+    .result { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; min-height: 380px; }
+    .result.empty { display: flex; flex-direction: column; gap: 10px; align-items: center; justify-content: center; text-align: center; color: var(--text-dim); font-family: var(--mono); font-size: 12.5px; }
+    .score-row { display: flex; gap: 18px; align-items: center; margin-bottom: 6px; }
+    .ring { --p: 0; width: 92px; height: 92px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; background: conic-gradient(var(--neon) calc(var(--p) * 1%), rgba(255,255,255,.06) 0); position: relative; transition: --p 1s; }
+    .ring::before { content: ''; position: absolute; inset: 8px; border-radius: 50%; background: #0b0b16; }
+    .ring b { position: relative; font-family: var(--mono); font-size: 22px; }
+    .score-txt h4 { font-size: 16px; margin-bottom: 4px; }
+    .score-txt p { font-size: 12.5px; color: var(--text-muted); }
+    .r-h { font-family: var(--mono); font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; margin: 18px 0 8px; }
+    .ev { border-left: 2px solid var(--electric); padding: 3px 0 3px 12px; margin-bottom: 10px; font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+    .ev small { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--neon); margin-bottom: 2px; }
+    mark { background: rgba(245,158,11,.16); color: var(--yellow); border-radius: 3px; padding: 0 2px; }
+    .tag.gap { border-color: rgba(248,113,113,.35); color: var(--red); background: rgba(248,113,113,.05); cursor: default; }
+    .result-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+    .privacy { font-size: 11px; color: var(--text-dim); margin-top: 12px; font-family: var(--mono); }
+
+    /* ── SKILL TIERS + EVIDENCE ── */
+    .tier-legend { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; font-family: var(--mono); font-size: 11.5px; color: var(--text-dim); margin-bottom: 18px; }
+    .tier-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+    .tier-legend label { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; color: var(--text-muted); }
+    .skills-grid .tag { cursor: pointer; }
+    .tag.t-exp::before, .tag.t-prod::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 6px; vertical-align: middle; background: var(--electric); }
+    .tag.t-exp::before { background: var(--neon); }
+    .tag.t-fam { opacity: .65; }
+    .skills-grid.proven .tag.t-fam { display: none; }
+
+    /* ── MODAL (evidence + hire sheet) ── */
+    #modal { position: fixed; inset: 0; z-index: 300; background: rgba(3,3,8,.62); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px; }
+    #modal.open { display: flex; }
+    .modal-box { width: 100%; max-width: 640px; max-height: 82vh; overflow-y: auto; background: #0d0d19; border: 1px solid var(--border-glow); border-radius: 14px; padding: 24px; animation: fadeup .2s ease; }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+    .modal-head h4 { font-size: 18px; line-height: 1.35; }
+    .modal-head p { font-size: 12.5px; color: var(--text-dim); font-family: var(--mono); margin-top: 4px; }
+    .x { background: none; border: 1px solid var(--border); color: var(--text-muted); border-radius: 6px; width: 30px; height: 30px; cursor: pointer; flex-shrink: 0; font-size: 14px; }
+    .x:hover { color: var(--electric); border-color: var(--electric); }
+    .sheet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .sheet-btn { display: flex; flex-direction: column; gap: 4px; text-align: left; padding: 16px; border-radius: 10px; border: 1px solid var(--border); background: rgba(255,255,255,.03); color: var(--text); text-decoration: none; font-size: 14px; font-weight: 600; cursor: pointer; font-family: var(--sans); transition: all .2s; }
+    .sheet-btn span { font-size: 12px; color: var(--text-dim); font-weight: 400; }
+    .sheet-btn:hover { border-color: var(--electric); background: rgba(0,212,255,.05); }
+    .sheet-btn.primary { border-color: rgba(0,255,136,.45); background: rgba(0,255,136,.06); }
+
+    /* ── FLOATING HIRE BUTTON ── */
+    #hire-fab { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 140px); z-index: 150; display: flex; align-items: center; gap: 10px; padding: 11px 20px; border-radius: 40px; border: 1px solid var(--neon); background: rgba(6,20,14,.94); backdrop-filter: blur(10px); color: var(--neon); font-family: var(--mono); font-size: 13px; cursor: pointer; box-shadow: 0 10px 30px rgba(0,255,136,.2); transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .3s; white-space: nowrap; }
+    #hire-fab.show { transform: translate(-50%, 0); }
+    #hire-fab:hover { box-shadow: 0 10px 36px rgba(0,255,136,.38); }
+    #hire-fab .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--neon); animation: ping 1.8s infinite; }
+
+    /* ── ARCHITECT CHALLENGE ── */
+    #challenge { background: var(--bg-secondary); }
+    .ch-card { max-width: 780px; background: #0a0a14; border: 1px solid var(--border); border-radius: 14px; padding: 28px; box-shadow: 0 20px 60px rgba(0,0,0,.4); }
+    .ch-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-family: var(--mono); font-size: 11.5px; color: var(--text-dim); margin-bottom: 16px; }
+    .ch-dots { display: flex; gap: 6px; }
+    .ch-dots i { width: 22px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.08); }
+    .ch-dots i.on { background: var(--electric); } .ch-dots i.ok { background: var(--neon); } .ch-dots i.no { background: var(--yellow); }
+    .ch-ctx { font-family: var(--mono); font-size: 11.5px; color: var(--neon); margin-bottom: 6px; }
+    .ch-q { font-size: 18px; font-weight: 600; line-height: 1.45; margin-bottom: 18px; }
+    .ch-opt { display: block; width: 100%; text-align: left; background: rgba(255,255,255,.03); border: 1px solid var(--border); border-radius: 10px; padding: 13px 16px; margin-bottom: 10px; color: var(--text-muted); font-family: var(--sans); font-size: 14px; line-height: 1.5; cursor: pointer; transition: all .2s; }
+    .ch-opt:hover:not(:disabled) { border-color: var(--electric); color: var(--text); transform: translateX(3px); }
+    .ch-opt.mine { border-color: var(--neon); color: var(--text); background: rgba(0,255,136,.06); }
+    .ch-opt.theirs { border-color: var(--yellow); }
+    .ch-opt:disabled { cursor: default; }
+    .ch-why { display: none; border-top: 1px dashed var(--border); margin-top: 8px; padding-top: 14px; font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+    .ch-why.show { display: block; animation: fadeup .35s ease both; }
+    .ch-why b { color: var(--neon); font-weight: 600; }
+    .ch-foot { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+    .ch-foot .btn { padding: 10px 18px; font-size: 12px; }
+
+    /* ── GOALS ── */
+    #goals { background: var(--bg-primary); }
+    .goals-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .goal { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+    .goal:hover { border-color: var(--border-glow); }
+    .goal .k { font-family: var(--mono); font-size: 11px; color: var(--neon); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+    .goal p, .goal li { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+    .goal p strong { color: var(--text); }
+    .goal ul { list-style: none; }
+    .goal li { padding-left: 16px; position: relative; margin-bottom: 6px; }
+    .goal li::before { content: '▸'; position: absolute; left: 0; color: var(--electric); font-size: 11px; top: 4px; }
+    .plan90 { display: grid; grid-template-columns: repeat(3,1fr); margin-top: 18px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .plan90 > div { padding: 20px 22px; background: rgba(255,255,255,.02); border-right: 1px solid var(--border); }
+    .plan90 > div:last-child { border-right: 0; }
+    .plan90 b { font-family: var(--mono); color: var(--electric); font-size: 13px; display: block; margin-bottom: 6px; }
+    .plan90 p { font-size: 13.5px; color: var(--text-muted); line-height: 1.65; }
+    .intents { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+
     /* ── RESPONSIVE ── */
+    @media(max-width:1024px){
+      .rc{grid-template-columns:1fr} .rc-side{border-left:0;border-top:1px solid var(--border)}
+      .match-grid,.goals-grid{grid-template-columns:1fr}
+    }
+    @media(max-width:768px){
+      .rc-main,.rc-side{padding:22px 18px} .rc dl{grid-template-columns:1fr;gap:2px 0} .rc dd{margin-bottom:10px}
+      .sheet-grid,.plan90{grid-template-columns:1fr}
+      .plan90 > div{border-right:0;border-bottom:1px solid var(--border)}
+      .ch-card{padding:20px} .ch-q{font-size:16px}
+      .tier-legend label{margin-left:0}
+      .toast-wrap{bottom:84px;right:16px;left:16px;align-items:stretch}
+      .toast{max-width:none}
+    }
     @media(max-width:1024px){
       .about-grid,.contact-grid{grid-template-columns:1fr}
       .proj-grid{grid-template-columns:repeat(2,1fr)}
@@ -428,27 +556,30 @@
 <nav id="nav">
   <a href="#hero" class="nav-logo">rv</a>
   <ul class="nav-links">
-    <li><a href="#about"><span class="num">01.</span>about</a></li>
-    <li><a href="#pipeline"><span class="num">02.</span>live demo</a></li>
-    <li><a href="#skills"><span class="num">03.</span>skills</a></li>
-    <li><a href="#experience"><span class="num">04.</span>experience</a></li>
-    <li><a href="#projects"><span class="num">05.</span>projects</a></li>
+    <li><a href="#match"><span class="num">01.</span>fit check</a></li>
+    <li><a href="#experience"><span class="num">02.</span>experience</a></li>
+    <li><a href="#pipeline"><span class="num">03.</span>live demo</a></li>
+    <li><a href="#projects"><span class="num">04.</span>projects</a></li>
+    <li><a href="#goals"><span class="num">05.</span>goals</a></li>
     <li><a href="#contact" class="nav-pill nav-cta">contact</a></li>
     <li><button class="nav-pill nav-k" id="open-pal" aria-label="Open command palette"><span>⌘</span><span>K</span></button></li>
   </ul>
   <button class="hamburger" id="hbg" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
 <div class="mobile-menu" id="mmenu">
-  <a href="#about">01. about</a>
-  <a href="#pipeline">02. live demo</a>
-  <a href="#skills">03. skills</a>
-  <a href="#experience">04. experience</a>
-  <a href="#projects">05. projects</a>
-  <a href="#education">06. education</a>
-  <a href="#contact">07. contact</a>
-  <a href="resume.html" target="_blank" style="color:var(--neon)">↓ resume</a>
+  <a href="#recruiter">30-second summary</a>
+  <a href="#match">fit check for your role</a>
+  <a href="#experience">experience</a>
+  <a href="#pipeline">live demo</a>
+  <a href="#skills">skills</a>
+  <a href="#projects">projects</a>
+  <a href="#challenge">architect challenge</a>
+  <a href="#goals">goals</a>
+  <a href="#contact">contact</a>
+  <a href="Rohith_Vengala_Resume.pdf" download style="color:var(--neon)">↓ resume (PDF)</a>
 </div>
 
+<main id="main">
 <!-- HERO -->
 <section id="hero">
   <canvas id="particle-canvas" aria-hidden="true"></canvas>
@@ -464,12 +595,18 @@
       distributed systems at Amazon.
     </p>
     <div class="hero-ctas">
-      <a href="#pipeline" class="btn btn-primary magnetic">▶ Run the agent demo</a>
-      <a href="#experience" class="btn btn-outline magnetic">View experience</a>
-      <a href="resume.html" target="_blank" class="btn btn-ghost magnetic">
+      <a href="#match" class="btn btn-primary magnetic">✓ Check my fit for your role</a>
+      <a href="#pipeline" class="btn btn-outline magnetic">▶ Agent demo</a>
+      <a href="Rohith_Vengala_Resume.pdf" download class="btn btn-ghost magnetic">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        Resume
+        Resume PDF
       </a>
+    </div>
+    <div class="view-sw" id="view-sw">
+      <span>I'm a →</span>
+      <button class="chip" data-view="recruiter">recruiter</button>
+      <button class="chip" data-view="manager">hiring manager</button>
+      <button class="chip" data-view="engineer">engineer</button>
     </div>
     <div class="hero-stats">
       <div class="hstat"><b><span class="count" data-to="5">0</span>+</b><span>years engineering</span></div>
@@ -481,11 +618,72 @@
   <div class="scroll-hint"><span>SCROLL</span><div class="scroll-line"></div></div>
 </section>
 
+<!-- RECRUITER SUMMARY -->
+<section id="recruiter">
+  <div class="container">
+    <div class="rc reveal">
+      <div class="rc-main">
+        <div class="rc-kicker">⏱ short on time? the 30-second version</div>
+        <h3>Software Engineer · AI Systems &amp; ML Infrastructure — 5 years, Capital One &amp; Amazon</h3>
+        <dl>
+          <dt>Target roles</dt>
+          <dd><span class="pill">AI / ML Engineer</span><span class="pill">GenAI / LLM Engineer</span><span class="pill">ML Infrastructure</span><span class="pill">Senior Software Engineer</span></dd>
+          <dt>Location</dt>
+          <dd>Anywhere in the USA · open to relocation</dd>
+          <dt>Now</dt>
+          <dd>Capital One — production multi-agent GenAI on AWS Bedrock (92% verdict accuracy, p95 42s → 14s, −38% token cost)</dd>
+          <dt>Before</dt>
+          <dd>Amazon (SDE, distributed onboarding workflows) · Kickstartx (built an LMS at ~800 req/s, mentored 6)</dd>
+          <dt>Core stack</dt>
+          <dd>Python · AWS Bedrock · Claude · LangGraph · RAG · Kafka/Flink · Spark · Kubernetes · Terraform · React</dd>
+          <dt>Education</dt>
+          <dd>MS Information Systems &amp; Technology (2025) · BTech Computer Science</dd>
+        </dl>
+      </div>
+      <div class="rc-side">
+        <a class="btn btn-book magnetic" href="https://calendar.app.google/yaMwRy5FpTJXXEhZA" target="_blank" rel="noopener" data-track="book">📅 Book a 20-min call</a>
+        <a class="btn btn-outline" href="mailto:vengalarohith0@gmail.com?subject=Role%20opportunity%20for%20Rohith" data-track="email">✉️ Email me about a role</a>
+        <a class="btn btn-ghost" href="Rohith_Vengala_Resume.pdf" download data-track="pdf">↓ Resume (PDF)</a>
+        <button class="btn btn-ghost" id="copy-summary" type="button">📋 Copy summary for your notes</button>
+        <div class="rc-note">no forms, no gatekeeping — pick whatever is easiest</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JD MATCHER -->
+<section id="match">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="eyebrow">// fit check</div>
+      <h2 class="sec-title scramble">Paste a job description. <span class="acc">See the fit.</span></h2>
+      <p class="sec-sub">Drop in any job description. You'll get a match score and every requirement mapped to real evidence from my experience, plus a summary you can paste straight to your hiring manager.</p>
+    </div>
+    <div class="match-grid reveal">
+      <div>
+        <div class="jd-box">
+          <textarea id="jd" placeholder="Paste the job description here…&#10;&#10;e.g. “Senior ML Engineer — 4+ years Python, experience with LLMs, RAG, AWS, Kubernetes, Kafka…”" aria-label="Job description"></textarea>
+          <div class="jd-actions">
+            <button class="btn btn-primary" id="jd-run" type="button">✓ Check fit</button>
+            <button class="btn btn-ghost" id="jd-sample" type="button">try a sample JD</button>
+            <button class="btn btn-ghost" id="jd-clear" type="button">clear</button>
+          </div>
+        </div>
+        <div class="privacy">🔒 Runs entirely in your browser. Nothing you paste is sent or stored.</div>
+      </div>
+      <div class="result empty" id="jd-result" aria-live="polite">
+        <div style="font-size:30px">🎯</div>
+        <div>Your fit report will appear here.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ABOUT -->
 <section id="about">
   <div class="container">
     <div class="section-header reveal">
-      <div class="eyebrow">01 / about</div>
+      <div class="eyebrow">// about</div>
       <h2 class="sec-title scramble">The <span class="acc">Story</span></h2>
     </div>
     <div class="about-grid">
@@ -546,13 +744,12 @@
   </div>
 </section>
 
-<div class="divider"></div>
 
 <!-- PIPELINE DEMO -->
 <section id="pipeline">
   <div class="container">
     <div class="section-header reveal">
-      <div class="eyebrow">02 / live demo</div>
+      <div class="eyebrow">// live demo</div>
       <h2 class="sec-title scramble">Watch a <span class="acc">Multi-Agent</span> Investigation</h2>
       <p class="sec-sub">A simplified, in-browser simulation of the four-agent state machine I built at Capital One:
         understanding → reasoning → validation → explanation, with a bounded revision loop and escalation to a human after three failed revisions.</p>
@@ -587,13 +784,12 @@
   </div>
 </section>
 
-<div class="divider"></div>
 
 <!-- SKILLS -->
 <section id="skills">
   <div class="container">
     <div class="section-header reveal">
-      <div class="eyebrow">03 / skills</div>
+      <div class="eyebrow">// skills</div>
       <h2 class="sec-title scramble">Tech <span class="acc">Arsenal</span></h2>
       <p class="sec-sub">Search across everything I've shipped with — try <span style="font-family:var(--mono);color:var(--electric)">bedrock</span>, <span style="font-family:var(--mono);color:var(--electric)">kafka</span> or <span style="font-family:var(--mono);color:var(--electric)">react</span>.</p>
     </div>
@@ -603,19 +799,24 @@
         <div class="skill-count" id="skill-count"></div>
       </div>
       <div class="cat-tabs" id="cat-tabs"></div>
+      <div class="tier-legend">
+        <span><i style="background:var(--neon)"></i>core strength</span>
+        <span><i style="background:var(--electric)"></i>used in production — click for proof</span>
+        <span><i style="background:var(--text-dim)"></i>familiar</span>
+        <label><input type="checkbox" id="proven-only"> production-proven only</label>
+      </div>
       <div class="skills-grid" id="skills-grid"></div>
       <div class="no-match" id="no-match">// no match — but I probably learn it by Friday.</div>
     </div>
   </div>
 </section>
 
-<div class="divider"></div>
 
 <!-- EXPERIENCE -->
 <section id="experience">
   <div class="container">
     <div class="section-header reveal">
-      <div class="eyebrow">04 / experience</div>
+      <div class="eyebrow">// experience</div>
       <h2 class="sec-title scramble">Where I've <span class="acc">Shipped</span></h2>
     </div>
     <div class="timeline" id="timeline">
@@ -707,13 +908,12 @@
   </div>
 </section>
 
-<div class="divider"></div>
 
 <!-- PROJECTS -->
 <section id="projects">
   <div class="container">
     <div class="section-header reveal">
-      <div class="eyebrow">05 / projects</div>
+      <div class="eyebrow">// projects</div>
       <h2 class="sec-title scramble">Things I've <span class="acc">Built</span></h2>
     </div>
     <div class="proj-grid stagger">
@@ -728,7 +928,8 @@
             <span class="stk">Bedrock Converse</span><span class="stk">Claude</span><span class="stk">LangGraph</span><span class="stk">Knowledge Bases</span>
             <span class="stk">Guardrails</span><span class="stk">AgentCore</span><span class="stk">FastAPI</span><span class="stk">Step Functions</span>
           </div>
-          <a href="#pipeline" class="link-inline">▶ try the simulation</a>
+          <a href="fraud-engine.html" class="link-inline">📐 read the interactive case study →</a>
+          <a href="#pipeline" class="link-inline" style="margin-left:18px">▶ try the simulation</a>
         </div>
         <div class="feat-metrics">
           <div class="fm"><b>92%</b><span>end-to-end verdict accuracy</span></div>
@@ -773,13 +974,58 @@
   </div>
 </section>
 
-<div class="divider"></div>
+
+<!-- ARCHITECT CHALLENGE -->
+<section id="challenge">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="eyebrow">// architect challenge</div>
+      <h2 class="sec-title scramble">You're the <span class="acc">Architect</span></h2>
+      <p class="sec-sub">Six real trade-offs I faced building production AI systems. Make your call, then see what I chose and why. It takes about two minutes, and it's the fastest way to see how I think.</p>
+    </div>
+    <div class="ch-card reveal" id="ch-card"></div>
+  </div>
+</section>
+
+<!-- GOALS -->
+<section id="goals">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="eyebrow">// goals</div>
+      <h2 class="sec-title scramble">What Drives Me &amp; <span class="acc">Where I'm Headed</span></h2>
+    </div>
+    <div class="goals-grid stagger">
+      <div class="goal spot">
+        <div class="k">why I build</div>
+        <p>I like taking a slow, high-stakes manual process — like a fraud dispute investigation — and turning it into a system that is <strong>fast, auditable and trusted</strong> by the people who use it. I enjoy the unglamorous parts that make AI work in production: evals, guardrails, observability and cost.</p>
+      </div>
+      <div class="goal spot">
+        <div class="k">where I'm headed · 3–5 years</div>
+        <p>Grow into a <strong>senior / staff engineer who owns AI platform architecture</strong> — the shared layer of model gateways, retrieval, evaluation and agent infrastructure that lets every team ship reliable LLM features quickly and safely.</p>
+      </div>
+      <div class="goal spot">
+        <div class="k">what I'm looking for</div>
+        <ul>
+          <li>AI / ML, GenAI or ML-infrastructure engineering roles</li>
+          <li>Teams shipping AI to real users, not just prototypes</li>
+          <li>Ownership of systems end to end, from design to on-call</li>
+          <li>Anywhere in the USA — happy to relocate</li>
+        </ul>
+      </div>
+    </div>
+    <div class="plan90 reveal">
+      <div><b>first 30 days</b><p>Learn the system and the people. Ship a small fix. Map where evaluation, observability or cost visibility is thin.</p></div>
+      <div><b>by day 60</b><p>Own a component end to end. Add a regression eval harness or a cost and latency dashboard where it's missing.</p></div>
+      <div><b>by day 90</b><p>Deliver one measurable win — on latency, cost or quality — and write it up so the whole team can reuse the pattern.</p></div>
+    </div>
+  </div>
+</section>
 
 <!-- EDUCATION -->
 <section id="education">
   <div class="container">
     <div class="section-header reveal">
-      <div class="eyebrow">06 / education</div>
+      <div class="eyebrow">// education</div>
       <h2 class="sec-title scramble">Where I <span class="acc">Studied</span></h2>
     </div>
     <div class="edu-grid">
@@ -804,13 +1050,12 @@
   </div>
 </section>
 
-<div class="divider"></div>
 
 <!-- CONTACT -->
 <section id="contact">
   <div class="container">
     <div class="section-header reveal">
-      <div class="eyebrow">07 / contact</div>
+      <div class="eyebrow">// contact</div>
       <h2 class="sec-title scramble">Let's <span class="acc">Connect</span></h2>
     </div>
     <div class="contact-grid">
@@ -820,6 +1065,12 @@
           <span class="term-tab">rohith@portfolio ~ ./contact.sh</span>
         </div>
         <form class="cterm-body" id="cform" novalidate>
+          <div class="clabel">// what's this about?</div>
+          <div class="intents" id="intents">
+            <button type="button" class="chip" data-intent="role">I have a role for you</button>
+            <button type="button" class="chip" data-intent="interview">Schedule an interview</button>
+            <button type="button" class="chip" data-intent="hi">Just saying hi</button>
+          </div>
           <div class="cfield"><label class="clabel" for="cname">// your name</label><input type="text" id="cname" class="cinput" placeholder="$ enter name..."></div>
           <div class="cfield"><label class="clabel" for="cemail">// your email</label><input type="email" id="cemail" class="cinput" placeholder="$ enter email..."></div>
           <div class="cfield"><label class="clabel" for="cmsg">// message</label><textarea id="cmsg" class="cinput" rows="4" placeholder="$ write message..."></textarea></div>
@@ -835,6 +1086,10 @@
           <p class="contact-sub" style="margin-top:12px">Open to full-time roles in AI systems, ML infrastructure and backend engineering — and happy to relocate. Drop me a line and let's talk agents, RAG or distributed systems.</p>
         </div>
         <div class="contact-links">
+          <a href="https://calendar.app.google/yaMwRy5FpTJXXEhZA" target="_blank" rel="noopener" class="clink" data-track="book" style="border-color:rgba(0,255,136,.4)">
+            <div class="clink-ico">📅</div>
+            <div><span class="clink-lbl">fastest</span><span class="clink-val">Book a 20-minute call</span></div>
+          </a>
           <a href="mailto:vengalarohith0@gmail.com" class="clink">
             <div class="clink-ico">✉️</div>
             <div><span class="clink-lbl">email</span><span class="clink-val">vengalarohith0@gmail.com</span></div>
@@ -859,9 +1114,20 @@
   </div>
 </section>
 
+</main>
+
+<button id="hire-fab" type="button" aria-label="Hiring? Contact options"><span class="pulse"></span>Hiring? Let's talk</button>
+
+<div id="modal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-head"><div><h4 id="modal-title"></h4><p id="modal-sub"></p></div><button class="x" id="modal-x" aria-label="Close">✕</button></div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
 <footer>
   <div class="foot-left">Designed &amp; built with obsession — <strong>Rohith Vengala</strong></div>
-  <div class="explore" title="Sections you've explored">explored <span class="explore-bar"><i id="explore-fill"></i></span> <span id="explore-n">0/8</span></div>
+  <div class="explore" title="Sections you've explored">explored <span class="explore-bar"><i id="explore-fill"></i></span> <span id="explore-n">0/12</span></div>
   <div class="foot-right"><a href="#hero">back to top ↑</a></div>
 </footer>
 
@@ -876,6 +1142,7 @@
   </div>
 </div>
 
+<script src="assets/resume-data.js"></script>
 <script>
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
@@ -883,6 +1150,9 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(pointer: fine)').matches;
   const EMAIL = 'vengalarohith0@gmail.com';
+  const CAL = 'https://calendar.app.google/yaMwRy5FpTJXXEhZA';
+  const RESUME = window.RESUME || { jobs: [], projects: [] };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   /* ── TOASTS + ACHIEVEMENTS ── */
   function toast(msg, cls = '') {
@@ -915,7 +1185,7 @@
     if (h > 0 && y / h > 0.98) achieve('bottom', 'Reached the end — thanks for reading!');
   }, { passive: true });
 
-  const sections = ['about','impact','pipeline','skills','experience','projects','education','contact'];
+  const sections = ['recruiter','match','about','impact','pipeline','skills','experience','projects','challenge','goals','education','contact'];
   const seen = new Set();
   const spy = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
@@ -1107,14 +1377,78 @@
     ['🧪', 'Testing', ['Pytest', 'JUnit', 'Mockito', 'TestNG', 'Selenium', 'Playwright', 'Cypress', 'Jest', 'React Testing Library', 'Postman', 'REST Assured', 'WireMock', 'JMeter', 'K6', 'Locust', 'Cucumber'], []],
     ['🎨', 'Frontend', ['React', 'Next.js', 'Redux', 'Angular', 'Vue.js', 'HTML', 'CSS', 'Sass', 'Tailwind CSS', 'Material UI', 'Bootstrap', 'Vite', 'Webpack', 'Storybook', 'Server-Sent Events'], ['React', 'Next.js']],
   ];
+  /* ── EVIDENCE ENGINE: maps a skill/term to real resume bullets ── */
+  const ALIAS = {
+    'Amazon Bedrock': ['Bedrock'], 'Converse API': ['Converse API', 'ConverseStream'], 'Bedrock Knowledge Bases': ['Knowledge Bases?'],
+    'Bedrock Guardrails': ['Guardrails'], 'Anthropic Claude': ['Claude'], 'Amazon Nova': ['Nova'], 'Titan Embeddings': ['Titan'],
+    'Agentic AI': ['multi-agent', 'agentic', 'agents?'], 'RAG': ['RAG', 'Retrieval-Augmented'], 'Prompt engineering': ['prompts?'],
+    'OpenSearch Serverless': ['OpenSearch'], 'Hybrid search (BM25 + dense)': ['hybrid search', 'hybrid retrieval', 'BM25'],
+    'Re-ranking': ['re-?rank\\w*', 'Rerank'], 'Aurora pgvector': ['pgvector'], 'Embeddings': ['embeddings?'], 'Spark / PySpark': ['Spark', 'PySpark'],
+    'Debezium (CDC)': ['Debezium', 'CDC'], 'Apache Kafka': ['Kafka'], 'Apache Flink': ['Flink'], 'Apache Iceberg': ['Iceberg'],
+    'Hibernate/JPA': ['Hibernate', 'JPA'], 'Node.js': ['Node\\.js'], 'Triton Inference Server': ['Triton'], 'Event-driven architecture': ['event-driven'],
+    'Microservices': ['microservices?'], 'Kubernetes': ['Kubernetes', 'EKS'], 'Docker': ['Docker', 'containeri[sz]ed'], 'OAuth 2.0': ['OAuth\\s?2?\\.?0?'],
+    'SLI/SLO': ['SLIs?', 'SLOs?'], 'Drift monitoring': ['drift'], 'Model registry': ['model registry', 'versioning'], 'Server-Sent Events': ['Server-Sent Events'],
+    'Anomaly detection': ['anomaly detection'], 'Computer vision': ['image-classification', 'face-mask', 'computer vision'], 'Linux': ['Linux', 'Ubuntu'],
+    'ELK Stack': ['ELK'], 'Weights & Biases': ['Weights & Biases'], 'Hugging Face': ['Hugging Face'], 'Prompt management': ['Prompt Management'],
+    'Spring Boot': ['Spring Boot'], 'Airflow': ['Airflow'], 'Great Expectations': ['Great Expectations'], 'Amazon MSK': ['MSK'], 'Lambda': ['Lambda'],
+    'GitHub Actions': ['GitHub Actions'], 'Gemini': ['Gemini'], 'Pub/Sub': ['Pub/Sub'], 'Entra ID': ['Entra ID'], 'Excel': ['Excel'],
+  };
+  const EXTRA = ['Solidity', 'Ethereum', 'Web3.js', 'Solana', 'Unity', 'Unreal Engine', 'Godot', 'Three.js', 'WebGL', 'HL7', 'FHIR', 'Embedded Linux', 'VxWorks', 'QNX', 'VHDL', 'FPGA', 'MQTT', 'Modbus'];
+  const reCache = new Map();
+  function rx(src) {
+    if (reCache.has(src)) return reCache.get(src);
+    const cs = src.length <= 3 || /^[A-Z0-9&/]{2,5}s?\??$/.test(src);
+    const r = new RegExp(`(?<![A-Za-z0-9])(?:${src})(?:s)?(?![A-Za-z0-9])`, cs ? 'g' : 'gi');
+    reCache.set(src, r); return r;
+  }
+  const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const srcsFor = skill => ALIAS[skill] || [escRe(skill)];
+  const CORPUS = [
+    ...RESUME.jobs.flatMap(j => j.bullets.map(t => ({ co: j.co, t }))),
+    ...RESUME.projects.map(p => ({ co: 'Project · ' + p.name, t: p.desc })),
+  ];
+  const hits = (text, srcs) => srcs.some(s => { const r = rx(s); r.lastIndex = 0; return r.test(text); });
+  const evidenceFor = srcs => CORPUS.filter(b => hits(b.t, srcs));
+  function highlight(text, srcList) {
+    const ranges = [];
+    srcList.forEach(s => { const r = rx(s); r.lastIndex = 0; let m; while ((m = r.exec(text))) { ranges.push([m.index, m.index + m[0].length]); if (!m[0].length) r.lastIndex++; } });
+    ranges.sort((a, b) => a[0] - b[0]);
+    let out = '', pos = 0;
+    for (const [a, b] of ranges) { if (a < pos) continue; out += esc(text.slice(pos, a)) + '<mark>' + esc(text.slice(a, b)) + '</mark>'; pos = b; }
+    return out + esc(text.slice(pos));
+  }
+
+  /* ── MODAL ── */
+  const modal = $('#modal');
+  function openModal(title, sub, html) {
+    $('#modal-title').textContent = title; $('#modal-sub').textContent = sub || ''; $('#modal-body').innerHTML = html;
+    modal.classList.add('open'); $('#modal-x').focus();
+  }
+  const closeModal = () => modal.classList.remove('open');
+  $('#modal-x').addEventListener('click', closeModal);
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
   const grid = $('#skills-grid'), tabs = $('#cat-tabs');
   let activeCat = 'All';
   const total = SK.reduce((n, c) => n + c[2].length, 0);
+  const tierOf = (s, hot) => hot.includes(s) ? 't-exp' : evidenceFor(srcsFor(s)).length ? 't-prod' : 't-fam';
   grid.innerHTML = SK.map(([ico, name, list, hot]) => `
     <div class="skill-cat spot" data-cat="${name}">
       <div class="cat-head"><div class="cat-icon">${ico}</div><span class="cat-name">${name}</span><span class="cat-n">${list.length}</span></div>
-      <div class="tags">${list.map(s => `<span class="tag${hot.includes(s) ? ' hot' : ''}">${s}</span>`).join('')}</div>
+      <div class="tags">${list.map(s => `<span class="tag ${tierOf(s, hot)}" role="button" tabindex="0">${s}</span>`).join('')}</div>
     </div>`).join('');
+  function showEvidence(skill) {
+    const srcs = srcsFor(skill), ev = evidenceFor(srcs);
+    const body = ev.length
+      ? ev.map(b => `<div class="ev"><small>${esc(b.co)}</small>${highlight(b.t, srcs)}</div>`).join('')
+      : `<p style="color:var(--text-muted);font-size:14px">Listed on my resume as hands-on familiarity, but not tied to a specific production bullet. Happy to talk through where I've used it.</p>`;
+    openModal(skill, ev.length ? `proof: ${ev.length} place${ev.length > 1 ? 's' : ''} in my experience` : 'familiar', body);
+    achieve('proof', 'Fact-checker — opened proof for a skill');
+  }
+  grid.addEventListener('click', e => { const t = e.target.closest('.tag'); if (t) showEvidence(t.textContent); });
+  grid.addEventListener('keydown', e => { const t = e.target.closest('.tag'); if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); showEvidence(t.textContent); } });
+  $('#proven-only').addEventListener('change', e => grid.classList.toggle('proven', e.target.checked));
   tabs.innerHTML = ['All', ...SK.map(c => c[1])].map(n => `<button class="chip${n === 'All' ? ' on' : ''}" data-cat="${n}">${n}</button>`).join('');
   function filterSkills() {
     const q = $('#skill-q').value.trim().toLowerCase();
@@ -1141,6 +1475,216 @@
   });
   filterSkills();
 
+  /* ── JOB-DESCRIPTION FIT CHECK ── */
+  const CONCEPTS = [
+    ['LLMs / generative AI', ['LLMs?', 'large language models?', 'generative AI', 'GenAI', 'foundation models?'], ['Claude', 'LLM', 'generative', 'Bedrock']],
+    ['AI agents', ['agents?', 'agentic', 'multi-agent'], ['agents?', 'multi-agent']],
+    ['Machine learning', ['machine learning', 'ML'], ['machine learning', 'models?', 'LightGBM']],
+    ['MLOps / model serving', ['MLOps', 'model deployment', 'model serving', 'inference'], ['MLflow', 'serving', 'inference']],
+    ['AI evaluation', ['evaluation', 'evals?', 'benchmark\\w*'], ['evaluation', 'harness']],
+    ['Vector databases', ['vector (?:database|store|search|DB)s?'], ['pgvector', 'vector', 'OpenSearch']],
+    ['Distributed systems / scale', ['distributed systems?', 'scalab\\w*', 'high[- ]throughput', 'large[- ]scale'], ['distributed', 'scal\\w*', 'throughput']],
+    ['APIs / microservices', ['APIs?', 'REST\\w*', 'microservices?', 'back-?end'], ['API', 'microservices?', 'REST']],
+    ['Data pipelines / ETL', ['data pipelines?', 'ETL', 'ELT', 'data engineering'], ['pipelines?', 'ETL']],
+    ['Streaming / real-time', ['streaming', 'real[- ]time', 'event[- ]driven'], ['stream\\w*', 'real-time', 'event-driven']],
+    ['Cloud platforms', ['AWS', 'cloud', 'GCP', 'Azure', 'Amazon Web Services'], ['AWS', 'Amazon', 'Azure']],
+    ['CI/CD & DevOps', ['CI/CD', 'DevOps', 'continuous (?:integration|delivery|deployment)'], ['CI/CD', 'GitHub Actions', 'Jenkins', 'CodePipeline', 'ArgoCD']],
+    ['Infrastructure as code', ['infrastructure as code', 'IaC'], ['Terraform', 'CDK', 'CloudFormation']],
+    ['System design', ['system design', 'architecture', 'design reviews?'], ['design', 'architect\\w*']],
+    ['Observability', ['observability', 'monitoring', 'alerting', 'telemetry'], ['monitor\\w*', 'observability', 'CloudWatch', 'OpenTelemetry']],
+    ['Security / compliance', ['security', 'compliance', 'PII', 'privacy', 'regulated'], ['secur\\w*', 'compliance', 'PII', 'IAM']],
+    ['Testing / quality', ['testing', 'test automation', 'unit tests?', 'code quality'], ['test\\w*']],
+    ['Mentoring / leadership', ['mentor\\w*', 'leadership', 'tech lead', 'ownership'], ['mentor\\w*', 'Led', 'hiring']],
+    ['Cross-functional work', ['cross-functional', 'stakeholders?', 'collaborat\\w*'], ['Partnered', 'cross-functional', 'stakeholders']],
+    ['Financial services', ['fintech', 'financial', 'banking', 'payments?', 'fraud', 'risk'], ['fraud', 'financial', 'Reg E']],
+    ['Frontend / full stack', ['front-?end', 'full[- ]stack', 'UI'], ['React', 'UI']],
+    ['Databases / SQL', ['SQL', 'databases?', 'data model\\w*'], ['SQL', 'PostgreSQL', 'DynamoDB', 'Redshift']],
+    ['Production on-call', ['on-?call', 'production support', 'incidents?'], ['production', 'PagerDuty', 'runbooks']],
+  ];
+  const GAPS = ['Rust', 'Ruby', 'Rails', 'PHP', 'Swift', 'iOS', 'Android', 'Objective-C', 'Haskell', 'Elixir', 'Erlang', 'Clojure', 'Perl', 'Salesforce', 'SAP', 'Figma', 'Flutter', 'React Native', 'Svelte', 'Laravel', 'WordPress', 'COBOL', 'MATLAB', 'Julia', 'JAX', 'Pulumi', 'OpenShift', 'Teradata', 'Informatica', 'ClickHouse', 'Spanner', 'DeepSpeed', 'RLHF', 'LoRA', 'Unity Catalog'];
+  const SKILL_TERMS = [...SK.flatMap(c => c[2]), ...EXTRA];
+  const SAMPLE_JD = `Senior AI/ML Engineer — Generative AI Platform
+
+We're looking for an engineer with 4+ years of experience to build LLM-powered products and the platform behind them.
+
+What you'll do
+- Design and ship agentic workflows and RAG pipelines on AWS (Bedrock or SageMaker)
+- Build evaluation frameworks to measure quality, latency and cost of LLM features
+- Own scalable Python microservices and APIs (FastAPI) running on Kubernetes
+- Build real-time data pipelines with Kafka and Spark
+- Partner cross-functionally with product, data science and security on compliance
+
+What you bring
+- Strong Python, SQL and system design skills
+- Experience with LangChain or LangGraph, vector databases and embeddings
+- Infrastructure as code (Terraform), CI/CD and observability (Datadog, OpenTelemetry)
+- Nice to have: Rust, fintech or fraud experience, mentoring engineers`;
+
+  let lastFit = null;
+  function runFit() {
+    const jd = $('#jd').value.trim(), out = $('#jd-result');
+    if (jd.length < 40) { toast('⚠ Paste a bit more of the job description first.'); $('#jd').focus(); return; }
+    const matched = [];
+    SKILL_TERMS.forEach(s => { if (hits(jd, [escRe(s)]) || (ALIAS[s] && hits(jd, ALIAS[s].filter(a => a.length > 3)))) matched.push({ label: s, kind: 'skill', ev: srcsFor(s) }); });
+    CONCEPTS.forEach(([label, jdS, evS]) => { if (hits(jd, jdS)) matched.push({ label, kind: 'concept', ev: evS }); });
+    const seenL = new Set(); const m = matched.filter(x => !seenL.has(x.label) && seenL.add(x.label));
+    const gaps = GAPS.filter(g => hits(jd, [escRe(g)]));
+    const recognised = m.length + gaps.length;
+    if (!recognised) { out.className = 'result empty'; out.innerHTML = '<div style="font-size:28px">🤔</div><div>I couldn\'t pick out specific requirements.<br>Try pasting the full "requirements" section.</div>'; return; }
+    const score = Math.round(100 * m.length / recognised);
+    const yrs = [...jd.matchAll(/(\d{1,2})\s*\+?\s*(?:-\s*\d{1,2}\s*)?(?:years|yrs)/gi)].map(x => +x[1]).filter(n => n > 0 && n < 20);
+    const ask = yrs.length ? Math.max(...yrs) : null;
+    // rank bullets by how many distinct matched terms they prove
+    const scored = CORPUS.map(b => { const terms = m.filter(x => hits(b.t, x.ev)); return { b, terms }; }).filter(x => x.terms.length).sort((a, b) => b.terms.length - a.terms.length).slice(0, 4);
+    const allSrcs = [...new Set(scored.flatMap(x => x.terms.flatMap(t => t.ev)))];
+    const title = (jd.split('\n').map(s => s.trim()).find(Boolean) || 'your role').replace(/[#*]/g, '').slice(0, 80);
+    const verdict = score >= 85 ? 'Strong fit' : score >= 65 ? 'Good fit' : 'Partial fit';
+    lastFit = { title, score, m, gaps, ask, top: scored };
+    out.className = 'result';
+    out.innerHTML = `
+      <div class="score-row"><div class="ring" style="--p:${score}"><b>${score}%</b></div>
+        <div class="score-txt"><h4>${verdict} for “${esc(title)}”</h4><p>${m.length} of ${recognised} recognised requirements backed by my experience${ask ? ` · asks for ${ask}+ years — I have 5${ask > 5 ? ' (with production ownership at Capital One and Amazon)' : ' ✓'}` : ''}.</p></div></div>
+      <div class="r-h">✓ matched (${m.length})</div>
+      <div class="tags">${m.map(x => `<span class="tag ${x.kind === 'skill' ? 'hot' : ''}">${esc(x.label)}</span>`).join('')}</div>
+      ${gaps.length ? `<div class="r-h">○ not on my resume — happy to discuss (${gaps.length})</div><div class="tags">${gaps.map(g => `<span class="tag gap">${esc(g)}</span>`).join('')}</div>` : ''}
+      <div class="r-h">strongest evidence</div>
+      ${scored.map(x => `<div class="ev"><small>${esc(x.b.co)} · proves ${x.terms.length} requirement${x.terms.length > 1 ? 's' : ''}</small>${highlight(x.b.t, allSrcs)}</div>`).join('')}
+      <div class="result-actions">
+        <button class="btn btn-book" id="fit-copy" type="button">📋 Copy fit summary</button>
+        <a class="btn btn-outline" id="fit-mail" href="#">✉️ Email Rohith about this role</a>
+        <a class="btn btn-ghost" href="${CAL}" target="_blank" rel="noopener">📅 Book a call</a>
+      </div>`;
+    $('#fit-copy').addEventListener('click', copyFit);
+    $('#fit-mail').href = `mailto:${EMAIL}?subject=${encodeURIComponent('Role: ' + title)}&body=${encodeURIComponent(`Hi Rohith,\n\nI'm hiring for "${title}". Your portfolio fit check showed a ${score}% match (${m.slice(0, 6).map(x => x.label).join(', ')}).\n\nWould you be open to a quick call this week?\n\nBest,\n`)}`;
+    out.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+    achieve('fit', 'Talent scout — ran a fit check');
+  }
+  function copyFit() {
+    if (!lastFit) return;
+    const f = lastFit;
+    const txt = `Candidate: Rohith Vengala — Software Engineer, AI Systems & ML Infrastructure (5 yrs; Capital One, Amazon)
+Role: ${f.title}
+Fit: ${f.score}% of recognised requirements${f.ask ? ` · role asks ${f.ask}+ yrs, has 5` : ''}
+Matched: ${f.m.map(x => x.label).join(', ')}
+${f.gaps.length ? `Not on resume: ${f.gaps.join(', ')}\n` : ''}Evidence:
+${f.top.map(x => `• [${x.b.co}] ${x.b.t}`).join('\n')}
+Location: anywhere in the USA, open to relocation
+Contact: ${EMAIL} · book: ${CAL}
+Portfolio: ${location.origin}${location.pathname}`;
+    navigator.clipboard.writeText(txt).then(() => toast('📋 Fit summary copied — paste it to your hiring manager'), () => toast('Copy blocked by the browser — select the text manually'));
+  }
+  $('#jd-run').addEventListener('click', runFit);
+  $('#jd-sample').addEventListener('click', () => { $('#jd').value = SAMPLE_JD; runFit(); });
+  $('#jd-clear').addEventListener('click', () => { $('#jd').value = ''; lastFit = null; const o = $('#jd-result'); o.className = 'result empty'; o.innerHTML = '<div style="font-size:30px">🎯</div><div>Your fit report will appear here.</div>'; });
+  $('#jd').addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') runFit(); });
+
+  /* ── RECRUITER SUMMARY COPY ── */
+  const SUMMARY = `Rohith Vengala — Software Engineer, AI Systems & ML Infrastructure
+5 years · Capital One (AI/ML systems, 2025–present) · Amazon (SDE) · Kickstartx
+Target: AI/ML Engineer, GenAI/LLM Engineer, ML Infrastructure, Senior Software Engineer
+Location: anywhere in the USA, open to relocation
+Highlights: multi-agent GenAI on AWS Bedrock — 92% verdict accuracy, p95 42s→14s, −38% token cost; 10M+ records/day pipelines
+Stack: Python, AWS Bedrock, Claude, LangGraph, RAG, Kafka/Flink, Spark, Kubernetes, Terraform, React
+Education: MS Information Systems & Technology (2025), BTech CSE
+Contact: ${EMAIL} · book: ${CAL}
+Portfolio: ${location.origin}${location.pathname}`;
+  $('#copy-summary').addEventListener('click', () => navigator.clipboard.writeText(SUMMARY).then(() => toast('📋 Summary copied to clipboard'), () => toast('Copy blocked by the browser')));
+
+  /* ── ARCHITECT CHALLENGE ── */
+  const QS = [
+    ['Latency', 'Your multi-agent fraud pipeline has a p95 of 42 seconds and analysts are waiting on it. What do you do first?',
+      ['Switch every agent to the largest model so fewer revisions are needed', 'Add more agents and run them in parallel', 'Prefetch the data, route simple steps to small models, enable prompt caching and stream the output'], 2,
+      '<b>My call: prefetch, route, cache, stream.</b> Most of the latency was waiting on data and using a big model for easy steps. Prefetching transaction history, routing understanding and explanation to Claude Haiku and Nova Lite, prompt caching and ConverseStream cut p95 from 42s to 14s — and token cost by 38%.'],
+    ['Compliance', 'Regulation E sets hard deadlines and dollar thresholds for provisional credit. How should the system enforce them?',
+      ['Deterministic code for the hard rules, plus an LLM validator grounded in the policy manual for judgment calls', 'Put the rules in the system prompt and trust the model', 'Fine-tune a model on the regulation text'], 0,
+      '<b>My call: split it.</b> Hard constraints belong in code — they must be right every time and easy to audit. A validation agent backed by a Bedrock Knowledge Base over the fraud operations manual handles the judgment calls rules can\'t express.'],
+    ['Agent permissions', 'Agents need transaction lookups and the ability to update CRM cases. How do you grant tools?',
+      ['Give every agent every tool — simpler to build', 'Scope tools per agent: read-only lookups for reasoning, CRM writes behind human approval, everything logged', 'Block writes entirely and have analysts do them by hand'], 1,
+      '<b>My call: least privilege per agent.</b> Read-only lookups were bound to the reasoning agent, CRM writes went through human approval (return of control), and every prompt, tool call and state transition was logged for audit replay.'],
+    ['Retrieval', 'RAG over policy manuals keeps missing exact terms like reason codes and section numbers. The fix?',
+      ['Raise top-k to 50 and let the model sort it out', 'Switch to a bigger embedding model', 'Hybrid search — BM25 plus dense embeddings — then re-rank, with metadata filters'], 2,
+      '<b>My call: hybrid plus re-rank.</b> Dense embeddings blur exact tokens; BM25 nails them. Combining both, re-ranking with Cohere Rerank and filtering on metadata fixed exact-term recall without flooding the context — measured with RAGAS and DeepEval.'],
+    ['Failure handling', 'The reasoning agent and the validator keep disagreeing on a messy case. What happens?',
+      ['A bounded revision loop — after three failed revisions, escalate deterministically to a human', 'Keep looping until the validator passes', 'Let the validator overwrite the verdict itself'], 0,
+      '<b>My call: bound it, then escalate.</b> Unbounded loops burn tokens and can argue their way to a wrong answer. Three revisions, then a deterministic hand-off to a human analyst. Run the "Ambiguous" scenario in the live demo to watch it happen.'],
+    ['Shipping changes', 'A teammate wants to ship a prompt tweak that "looks better" on a few examples. What\'s your release gate?',
+      ['Spot-check ten cases and ship', 'A regression harness of labeled cases plus LLM-as-a-judge evaluation, run on every prompt or model change', 'A/B test it on live customer disputes'], 1,
+      '<b>My call: evals as a gate.</b> I built a 2,500-dispute labeled harness across five fraud types (92% verdict accuracy, 99.4% validator catch rate) and ran Bedrock model evaluation on every change. "Looks better" isn\'t a metric.'],
+  ];
+  const chCard = $('#ch-card'); let qi = 0, agree = 0; const marks = [];
+  function chDots() { return `<div class="ch-dots">${QS.map((_, i) => `<i class="${marks[i] || (i === qi ? 'on' : '')}"></i>`).join('')}</div>`; }
+  function renderQ() {
+    if (qi >= QS.length) return renderEnd();
+    const [ctx, q, opts] = QS[qi];
+    chCard.innerHTML = `<div class="ch-top"><span>question ${qi + 1} / ${QS.length}</span>${chDots()}</div>
+      <div class="ch-ctx">// ${ctx}</div><div class="ch-q">${q}</div>
+      ${opts.map((o, i) => `<button class="ch-opt" data-i="${i}">${String.fromCharCode(65 + i)}. ${o}</button>`).join('')}
+      <div class="ch-why" id="ch-why"></div>`;
+  }
+  function renderEnd() {
+    const msg = agree >= 5 ? 'We\'d work well together — you think like a production engineer.' : agree >= 3 ? 'Solid instincts. I\'d love to hear your reasoning on the ones we differed on.' : 'We see it differently — which is exactly the kind of debate I enjoy.';
+    chCard.innerHTML = `<div class="ch-top"><span>done</span>${chDots()}</div>
+      <div class="ch-q" style="font-size:22px">You agreed with me on ${agree} of ${QS.length}.</div>
+      <p style="color:var(--text-muted)">${msg}</p>
+      <div class="ch-foot"><a class="btn btn-book" href="${CAL}" target="_blank" rel="noopener">📅 Debate me on a 20-min call</a><a class="btn btn-outline" href="#pipeline">▶ See it in the live demo</a><button class="btn btn-ghost" id="ch-again" type="button">↻ retry</button></div>`;
+    $('#ch-again').addEventListener('click', () => { qi = 0; agree = 0; marks.length = 0; renderQ(); });
+    achieve('architect', `Architect — finished the challenge (${agree}/${QS.length})`);
+  }
+  chCard.addEventListener('click', e => {
+    const b = e.target.closest('.ch-opt'); if (!b || b.disabled) return;
+    const pick = +b.dataset.i, mine = QS[qi][3];
+    $$('.ch-opt', chCard).forEach((o, i) => { o.disabled = true; if (i === mine) o.classList.add('mine'); else if (i === pick) o.classList.add('theirs'); });
+    const same = pick === mine; if (same) agree++; marks[qi] = same ? 'ok' : 'no';
+    const why = $('#ch-why');
+    why.innerHTML = `<div style="font-family:var(--mono);font-size:12px;margin-bottom:6px;color:${same ? 'var(--neon)' : 'var(--yellow)'}">${same ? '✓ same call as me' : '△ I went a different way'}</div>${QS[qi][4]}
+      <div class="ch-foot"><button class="btn btn-primary" id="ch-next" type="button">${qi + 1 < QS.length ? 'next →' : 'see result →'}</button></div>`;
+    why.classList.add('show');
+    $('.ch-top .ch-dots', chCard).outerHTML = chDots();
+    $('#ch-next').addEventListener('click', () => { qi++; renderQ(); });
+  });
+  renderQ();
+
+  /* ── VIEW SWITCH: reorder the page for who's reading ── */
+  const ORDER = {
+    default: ['hero', 'recruiter', 'match', 'about', 'impact', 'pipeline', 'skills', 'experience', 'projects', 'challenge', 'goals', 'education', 'contact'],
+    recruiter: ['hero', 'recruiter', 'match', 'impact', 'experience', 'skills', 'goals', 'education', 'projects', 'pipeline', 'challenge', 'about', 'contact'],
+    manager: ['hero', 'recruiter', 'impact', 'projects', 'pipeline', 'challenge', 'experience', 'goals', 'match', 'skills', 'about', 'education', 'contact'],
+    engineer: ['hero', 'pipeline', 'about', 'challenge', 'projects', 'skills', 'experience', 'impact', 'recruiter', 'match', 'goals', 'education', 'contact'],
+  };
+  const VIEW_MSG = { recruiter: 'Recruiter view — summary, fit check and experience first', manager: 'Hiring-manager view — impact, case study and trade-offs first', engineer: 'Engineer view — live demo, terminal and architecture first' };
+  function applyView(v, jump) {
+    (ORDER[v] || ORDER.default).forEach((id, i) => { const s = document.getElementById(id); if (s) s.style.order = i; });
+    $$('#view-sw .chip').forEach(c => c.classList.toggle('on', c.dataset.view === v));
+    store.set('view', v);
+    if (jump) { toast('↕ ' + VIEW_MSG[v]); setTimeout(() => go(ORDER[v][1]), 250); }
+    tlUpdate();
+  }
+  $('#view-sw').addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) applyView(c.dataset.view, true); });
+  applyView(store.get('view') || 'default', false);
+
+  /* ── FLOATING HIRE BUTTON + SHEET ── */
+  const fab = $('#hire-fab'); let contactVisible = false;
+  new IntersectionObserver(es => { contactVisible = es[0].isIntersecting; fabUpdate(); }, { threshold: .15 }).observe($('#contact'));
+  function fabUpdate() { fab.classList.toggle('show', scrollY > innerHeight * .8 && !contactVisible); }
+  addEventListener('scroll', fabUpdate, { passive: true });
+  function openHire() {
+    openModal("Hiring? Let's make this easy.", 'pick whatever is fastest for you', `
+      <div class="sheet-grid">
+        <a class="sheet-btn primary" href="${CAL}" target="_blank" rel="noopener">📅 Book a 20-min call<span>pick a slot on my calendar</span></a>
+        <a class="sheet-btn" href="mailto:${EMAIL}?subject=${encodeURIComponent('Role opportunity for Rohith')}&body=${encodeURIComponent("Hi Rohith,\n\nI came across your portfolio and I'm hiring for: \n\nRole: \nLocation: \nTeam: \n\nWould you be open to a quick call?\n\nBest,\n")}">✉️ Email about a role<span>opens a pre-filled email</span></a>
+        <a class="sheet-btn" href="#match" data-close>🎯 Check fit for your role<span>paste a JD, get a match report</span></a>
+        <a class="sheet-btn" href="Rohith_Vengala_Resume.pdf" download>↓ Resume (PDF)<span>for your ATS or hiring manager</span></a>
+        <button class="sheet-btn" type="button" data-copyemail>📋 Copy email<span>${EMAIL}</span></button>
+        <a class="sheet-btn" href="https://www.linkedin.com/in/rohithvengala/" target="_blank" rel="noopener">💼 LinkedIn<span>in/rohithvengala</span></a>
+      </div>`);
+    achieve('hire', 'Opened the hiring menu — let\'s talk!');
+  }
+  fab.addEventListener('click', openHire);
+  $('#modal-body').addEventListener('click', e => {
+    if (e.target.closest('[data-close]')) closeModal();
+    if (e.target.closest('[data-copyemail]')) navigator.clipboard.writeText(EMAIL).then(() => toast('📋 Copied ' + EMAIL), () => toast(EMAIL));
+  });
+
   /* ── INTERACTIVE TERMINAL ── */
   const out = $('#term-out'), inp = $('#term-input'), term = $('#term');
   const hist = []; let hi = 0;
@@ -1152,6 +1696,8 @@
   <span class="c">skills</span>      top skills           <span class="c">experience</span>  work history
   <span class="c">projects</span>    things I've built    <span class="c">demo</span>        run agent demo
   <span class="c">contact</span>     how to reach me      <span class="c">resume</span>      open resume
+  <span class="c">fit</span>         check fit for a JD   <span class="c">goals</span>       where I'm headed
+  <span class="c">book</span>        book a call with me
   <span class="c">ls</span> · <span class="c">clear</span> · <span class="c">date</span> · <span class="c">echo</span> · <span class="c">sudo</span> … and maybe a few secrets`),
     whoami: () => print(`Rohith Vengala — Software Engineer, AI Systems & ML Infrastructure.
 Building production GenAI on AWS Bedrock at <span class="s">Capital One</span>. Previously <span class="s">Amazon</span>, <span class="s">Kickstartx</span>.`),
@@ -1178,6 +1724,10 @@ Building production GenAI on AWS Bedrock at <span class="s">Capital One</span>. 
 • RAG Document Q&A          • Compliance / Policy Extractor
 • Face Mask Detection (published)`); setTimeout(() => go('projects'), 900); },
     demo: () => { print('<span class="d">launching multi-agent demo…</span>'); go('pipeline'); setTimeout(runPipeline, 700); },
+    book: () => { print(`<span class="v">opening my calendar…</span> <a href="${CAL}" target="_blank" rel="noopener">${CAL}</a>`); open(CAL, '_blank', 'noopener'); },
+    goals: () => { print(`<span class="k">next</span>   AI / ML, GenAI and ML-infrastructure roles — anywhere in the USA
+<span class="k">3–5y</span>   senior / staff engineer owning AI platform architecture`); setTimeout(() => go('goals'), 900); },
+    fit: () => { print('<span class="d">opening the job-description fit check…</span>'); go('match'); setTimeout(() => $('#jd').focus({ preventScroll: true }), 700); },
     contact: () => print(`email     <a href="mailto:${EMAIL}">${EMAIL}</a>
 linkedin  <a href="https://www.linkedin.com/in/rohithvengala/" target="_blank" rel="noopener">in/rohithvengala</a>
 github    <a href="https://github.com/rohithvengala57" target="_blank" rel="noopener">rohithvengala57</a>`),
@@ -1277,6 +1827,20 @@ Initiating hire sequence… drafting email to <a href="mailto:${EMAIL}">${EMAIL}
   runBtn.addEventListener('click', runPipeline);
 
   /* ── CONTACT ── */
+  const INTENTS = {
+    role: ['Role opportunity', "I'm hiring for a [role] on the [team] team. Location: [city / remote]. I think your experience with Bedrock and multi-agent systems is a strong fit — open to a quick call?"],
+    interview: ['Interview scheduling', "We'd like to schedule an interview for the [role] position. A few times that work for us: [times]."],
+    hi: ['Hello', "Hi Rohith — I enjoyed your portfolio and wanted to say hello."],
+  };
+  let intent = null;
+  $('#intents').addEventListener('click', e => {
+    const c = e.target.closest('.chip'); if (!c) return;
+    intent = c.dataset.intent;
+    $$('#intents .chip').forEach(x => x.classList.toggle('on', x === c));
+    const msg = $('#cmsg'); if (!msg.value.trim() || Object.values(INTENTS).some(v => v[1] === msg.value)) msg.value = INTENTS[intent][1];
+    if (intent === 'interview') toast('📅 Tip: you can also book a slot directly on my calendar');
+    $('#cname').focus();
+  });
   $('#cform').addEventListener('submit', e => {
     e.preventDefault();
     const f = { cname: 'name', cemail: 'email', cmsg: 'message' };
@@ -1286,7 +1850,7 @@ Initiating hire sequence… drafting email to <a href="mailto:${EMAIL}">${EMAIL}
       if (bad) { el.style.borderColor = '#ef4444'; el.focus(); toast(`⚠ Please enter a valid ${label}.`); el.addEventListener('input', () => el.style.borderColor = '', { once: true }); return; }
     }
     const name = $('#cname').value.trim(), email = $('#cemail').value.trim(), msg = $('#cmsg').value.trim();
-    const subject = encodeURIComponent(`Portfolio message from ${name}`);
+    const subject = encodeURIComponent((INTENTS[intent] ? INTENTS[intent][0] : 'Portfolio message') + ` — from ${name}`);
     const body = encodeURIComponent(`Hi Rohith,\n\nMy name is ${name} and you can reach me at ${email}.\n\n${msg}\n\nBest,\n${name}`);
     location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
     toast('✓ Email client opened — message pre-filled!');
@@ -1301,6 +1865,13 @@ Initiating hire sequence… drafting email to <a href="mailto:${EMAIL}">${EMAIL}
   /* ── COMMAND PALETTE ── */
   const pal = $('#palette'), pq = $('#pal-q'), pl = $('#pal-list');
   const ACTIONS = [
+    ['📅', 'Book a 20-min call', 'link', () => open(CAL, '_blank', 'noopener')],
+    ['🎯', 'Check fit for a job description', 'action', () => { go('match'); setTimeout(() => $('#jd').focus({ preventScroll: true }), 700); }],
+    ['⏱', '30-second summary', 'nav', () => go('recruiter')],
+    ['↓', 'Download resume (PDF)', 'link', () => { const a = document.createElement('a'); a.href = 'Rohith_Vengala_Resume.pdf'; a.download = ''; a.click(); }],
+    ['🧩', 'Architect challenge', 'nav', () => go('challenge')],
+    ['📐', 'Fraud-engine case study', 'link', () => { location.href = 'fraud-engine.html'; }],
+    ['🚀', 'Goals & what I\'m looking for', 'nav', () => go('goals')],
     ['🏠', 'Go to top', 'nav', () => go('hero')],
     ['👋', 'About', 'nav', () => go('about')],
     ['📊', 'Impact numbers', 'nav', () => go('impact')],
